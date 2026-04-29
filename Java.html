@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Programming Course - JafarLearn</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      width: 80%;
+      max-width: 400px;
+    }
+    .certificate {
+      border: 5px double #2c3e50;
+      padding: 20px;
+      width: 80%;
+      margin: auto;
+      background: white;
+      display: none;
+    }
+    .certificate h3 {
+      color: #2c3e50;
+    }
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <video controls width="90%">
+    <source src="https://www.example.com/java-intro.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <h2>Java Programming Course</h2>
+  <p>Master Java from basics to advanced concepts including OOP, multithreading, and more!</p>
+
+  <input type="text" id="fullName" placeholder="Enter your full name" required><br>
+
+  <div>
+    <h3>Quiz</h3>
+    <p>1. What is JVM in Java?</p>
+    <input type="text" id="q1"><br>
+
+    <p>2. What is inheritance in OOP?</p>
+    <input type="text" id="q2"><br>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="certificate" id="certificate">
+    <h3>CERTIFICATE OF COMPLETION</h3>
+    <p>This is to certify that</p>
+    <h2 id="certName">[Name]</h2>
+    <p>has successfully completed the course</p>
+    <h3>Java Programming</h3>
+    <p>on the <strong>JafarLearn</strong> Platform</p>
+    <p id="certDate">Date: </p>
+    <img src="Sign.jpg" alt="Signature" width="100">
+  </div>
+
+  <button id="downloadBtn" onclick="downloadPDF()" style="display:none;">Download PDF</button>
+
+  <script>
+    function submitQuiz() {
+      const name = document.getElementById('fullName').value.trim();
+      const q1 = document.getElementById('q1').value.toLowerCase();
+      const q2 = document.getElementById('q2').value.toLowerCase();
+
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+if (q1.includes("java virtual machine") && q2.includes("inheritance")) {
+        document.getElementById("status").textContent = "Quiz passed! Certificate ready.";
+        showCertificate(name);
+      } else {
+        document.getElementById("status").textContent = "Quiz failed. Try again.";
+      }
+    }
+
+    function showCertificate(name) {
+      const today = new Date().toLocaleDateString();
+      document.getElementById("certName").textContent = name.toUpperCase();
+      document.getElementById("certDate").textContent = "Date: " + today;
+      document.getElementById("certificate").style.display = "block";
+      document.getElementById("downloadBtn").style.display = "inline-block";
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.html(document.getElementById("certificate"), {
+        callback: function (doc) {
+          doc.save("Java_Certificate.pdf");
+        },
+        x: 10,
+        y: 10
+      });
+    }
+  </script><br><br>
+  
+  <a  class="btn" href="Certified.html">← Back to Certified</a> 
+  
+  
+  
+
+</body>
+</html>

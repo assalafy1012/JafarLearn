@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React.js Development - JafarLearn</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+    h1, h2 { text-align: center; color: #0f4d4d; }
+    .video-container, .quiz-container, .certificate { margin: 20px auto; max-width: 600px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    iframe { width: 100%; height: 315px; }
+    .question { margin-bottom: 15px; }
+    .certificate { display: none; border: 4px solid #0f4d4d; text-align: center; }
+    #downloadBtn { display: none; margin: 10px auto; padding: 10px 20px; background: #0f4d4d; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .signature { width: 120px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>React.js Development</h1>
+  <div class="video-container">
+    <iframe src="https://www.youtube.com/embed/bMknfKXIFA8" frameborder="0" allowfullscreen></iframe>
+    <p>This course teaches:</p>
+    <ul>
+      <li>React Components and Props</li>
+      <li>State and Lifecycle Management</li>
+      <li>Handling Events and Forms</li>
+      <li>Hooks and Context API</li>
+    </ul>
+  </div>
+
+  <div class="quiz-container">
+    <h2>Quick Quiz</h2>
+    <form id="quizForm">
+      <div class="question">
+        <p>1. What is React.js?</p>
+        <label><input type="radio" name="q1" value="a"> A JavaScript library</label><br>
+        <label><input type="radio" name="q1" value="b"> A CSS framework</label><br>
+        <label><input type="radio" name="q1" value="c"> A database</label>
+      </div>
+      <div class="question">
+        <p>2. Which helps manage state in functional components?</p>
+        <label><input type="radio" name="q2" value="a"> Classes</label><br>
+        <label><input type="radio" name="q2" value="b"> Hooks</label><br>
+        <label><input type="radio" name="q2" value="c"> Props</label>
+      </div>
+      <div class="question">
+        <p>3. Command to create new React app?</p>
+        <label><input type="radio" name="q3" value="a"> npm build react-app</label><br>
+        <label><input type="radio" name="q3" value="b"> npm start react-app</label><br>
+        <label><input type="radio" name="q3" value="c"> npx create-react-app</label>
+      </div>
+      <input type="text" id="fullName" placeholder="Enter your full name" required style="width: 100%; padding: 8px;"><br><br>
+      <button type="submit">Submit Quiz</button>
+    </form>
+    <p id="quizResult" style="color: green; text-align:center;"></p>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <h2>CERTIFICATE OF COMPLETION</h2>
+    <p>This is to certify that</p>
+    <h3 id="certName">[Name]</h3>
+    <p>has successfully completed the course</p>
+    <h3>React.js Development</h3>
+    <p>on the JafarLearn Platform</p>
+    <p>Date: <span id="certDate"></span></p>
+    <img src="Sign.jpg" alt="Signature" class="signature">
+  </div>
+
+  <button id="downloadBtn" onclick="downloadPDF()">Download PDF</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+      const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+      const name = document.getElementById('fullName').value.trim();
+
+      if (q1 === 'a' && q2 === 'b' && q3 === 'c' && name) {
+        document.getElementById('certName').textContent = name;
+        document.getElementById('certDate').textContent = new Date().toLocaleDateString();
+        document.getElementById('certificate').style.display = 'block';
+        document.getElementById('downloadBtn').style.display = 'block';
+        document.getElementById('quizResult').textContent = 'Quiz passed! Certificate ready.';
+      } else {
+        document.getElementById('quizResult').textContent = 'Please correct all answers and fill your name.';
+        document.getElementById('quizResult').style.color = 'red';
+      }
+    });
+
+    function downloadPDF() {
+      const element = document.getElementById('certificate');
+      html2pdf().from(element).save('React_Certificate.pdf');
+    }
+  </script><br><br>
+  
+  <a  class="btn" href="Certified.html">← Back to Certified</a> 
+  
+  
+</body>
+</html>

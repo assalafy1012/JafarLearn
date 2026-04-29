@@ -1,0 +1,783 @@
+ <!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>JafarLearn - E-Learning Platform</title>  
+  <style>  
+    body {  
+      margin: 0;  
+      font-family: 'Segoe UI', sans-serif;  
+      background-color: #f9f9f9;  
+    }  
+    header {  
+      background-color: #1f2b5b;  
+      color: white;  
+      padding: 20px 40px;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+    }  
+    header h1 {  
+      margin: 0;  
+    }  
+    nav a {  
+      color: white;  
+      margin-left: 20px;  
+      text-decoration: none;  
+    }  
+    .hero {  
+      text-align: center;  
+      padding: 60px 20px;  
+      background-color: #fff;  
+    }  
+    .hero h2 {  
+      font-size: 2em;  
+    }  
+    .hero p {  
+      color: #666;  
+    }  
+    .hero button {  
+      padding: 10px 20px;  
+      font-size: 1em;  
+      background-color: #3056d3;  
+      color: white;  
+      border: none;  
+      border-radius: 5px;  
+      cursor: pointer;  
+    }  
+    .courses {  
+      padding: 40px 20px;  
+    }  
+    .courses h3 {  
+      text-align: center;  
+    }  
+    .course-grid {  
+      display: flex;  
+      justify-content: center;  
+      flex-wrap: wrap;  
+      gap: 20px;  
+      margin-top: 30px;  
+    }  
+    .course {  
+      background: white;  
+      border: 1px solid #ddd;  
+      border-radius: 10px;  
+      padding: 20px;  
+      width: 250px;  
+      text-align: center;  
+    }  
+    .course-icon {  
+      font-size: 40px;  
+      color: #6c63ff;  
+    }  
+    .course h4 {  
+      margin: 10px 0 5px;  
+    }  
+    .course p {  
+      margin: 0;  
+      color: #666;  
+    }  
+    .course a {  
+      display: inline-block;  
+      margin-top: 10px;  
+      text-decoration: none;  
+      color: #3056d3;  
+      font-weight: bold;  
+    }  
+  </style>  
+</head>  
+<body>  
+ <header>  
+  <div style="display: flex; align-items: center; gap: 10px;">  
+    <img src="logo.png" alt="JafarLearn Logo" style="width: 40px; height: 40px;">  
+    <h1>JafarLearn</h1>  
+  </div>    <nav>  
+    <a href="#"><big><b>HOME</b></big></a>  
+    <a href="About us.html"><big><b>ABOUT US</b></big></a>  
+    <a href="Certified.html"><big><b>Get Certified</b></big></a>  
+    <a href="DEVELOPERS.html"><big><b>DEVELOPERS</b></big></a>  
+  </nav>  
+</header>  <section class="hero">  
+    <h2>Enhance Your Skills with Online Courses</h2>  
+    <p>Learn from a variety of expert-taught courses and gain new knowledge and skills.</p>  
+    <a href="Browse courses.html" style="  
+  display: inline-block;  
+  padding: 10px 20px;  
+  background-color: #3f51b5;  
+  color: white;  
+  border-radius: 6px;  
+  text-decoration: none;  
+  font-family: sans-serif;  
+  font-size: 16px;">  
+  Browse courses</a >  </section>   <section class="courses">  
+    <h3>Featured Courses</h3>  
+    <div class="course-grid">  
+      <div class="course">  
+        <div class="course-icon">🌐💻🧑‍💻</div>  
+        <h4>Web Development</h4>  
+        <p>CodeBro</p>  
+        <a href="Web.html">View Course</a>  
+      </div>  
+      <div class="course">  
+        <div class="course-icon">📊📈🧠</div>  
+        <h4>Data Science</h4>  
+        <p>Krish Naik</p>  
+        <a href="Data science.html">View Course</a>  
+      </div>  
+      <div class="course">  
+        <div class="course-icon">🤖🧠💡</div>  
+        <h4>Ai and Machine Learning</h4>  
+        <p>Andrew Ng</p>  
+        <a href="Ai & Machine.html.html">View Course</a>  
+      </div>  <div class="course">  
+    <div class="course-icon">📝🖥️🔧</div>  
+    <h4>WordPress Develoment</h4>  
+    <p>Tyler Moore</p>  
+    <a href="WordPress.html">View Course</a>  
+  </div>  
+</div>
+
+  </section>    <!-- Discover How Section -->  <section style="background: linear-gradient(to right, #0ea5e9, #3b82f6); color: white; padding: 30px 20px; text-align: center; position: relative;">  
+  <h2 style="margin-bottom: 10px;">Want to upskill your whole team for free?</h2>  
+  <a href="Discover.html" style="background: white; color: #0ea5e9; padding: 12px 25px; border-radius: 10px; font-weight: bold; text-decoration: none;">Discover How!</a>  
+</section>  <!-- Start Explore Courses Section -->  <section style="background: linear-gradient(to right, #34d399, #10b981); padding: 40px 20px; font-family: 'Segoe UI', sans-serif;">  
+  <h2 style="text-align: center; color: white; font-size: 24px; margin-bottom: 30px;">Explore 6,000+ Free Courses</h2>    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: auto;">  <!-- IT -->  
+<a href="https://alison.com/courses/it" target="_blank" style="text-decoration: none;">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Information Technology (IT)</p>  
+    <small style="color: #6b7280;">1,520 Courses →</small>  
+  </div>  
+</a>
+
+<!-- Health -->  
+<a href="https://alison.com/courses/health" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Health</p>  
+    <small style="color: #6b7280;">980 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Language -->  
+<a href="https://alison.com/courses/language" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Language</p>  
+    <small style="color: #6b7280;">310 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Business -->  
+<a href="https://alison.com/courses/business" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Business</p>  
+    <small style="color: #6b7280;">1,120 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Management -->  
+<a href="https://alison.com/courses/management" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Management</p>  
+    <small style="color: #6b7280;">1,030 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- English -->  
+<a href="https://alison.com/courses/english" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">English</p>  
+    <small style="color: #6b7280;">90 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Personal Development -->  
+<a href="https://alison.com/courses/personal-development" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Personal Development</p>  
+    <small style="color: #6b7280;">1,410 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Sales & Marketing -->  
+<a href="https://alison.com/courses/sales-and-marketing" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Sales & Marketing</p>  
+    <small style="color: #6b7280;">620 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Engineering -->  
+<a href="https://alison.com/courses/engineering" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Engineering & Construction</p>  
+    <small style="color: #6b7280;">810 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Teaching -->  
+<a href="https://alison.com/courses/teaching" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Teaching & Academics</p>  
+    <small style="color: #6b7280;">1,300 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Added Course 1 -->  
+<a href="https://alison.com/courses/finance" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Finance & Accounting</p>  
+    <small style="color: #6b7280;">750 Courses →</small>  
+  </div>  
+</a>  
+
+<!-- Added Course 2 -->  
+<a href="https://alison.com/courses/design" target="_blank">  
+  <div style="background: white; border-radius: 12px; padding: 20px;">  
+    <p style="margin: 0; font-weight: bold; color: #1f2937;">Design & Creativity</p>  
+    <small style="color: #6b7280;">540 Courses →</small>  
+  </div>  
+</a>
+
+  </div>    
+  
+  <div style="text-align: center; margin-top: 30px;">  
+    <p style="color: #fcf8f8e7; font-size: 14px;">📚 205,300+ people are learning here</p>  
+  </div>  
+</section><br><br>    <!-- Start Advice Section -->  <section style="font-family: 'Segoe UI', sans-serif; padding: 50px 20px; background: #f9fafb; text-align: center;">  
+  <h2 style="font-size: 24px; color: #111827; font-weight: bold; margin-bottom: 20px;">  
+    A Faster Way For Your Employees To Grow And Upskill  
+  </h2>    <div style="position: relative; max-width: 400px; margin: 0 auto;">  
+    <!-- Your Picture Placeholder -->  
+    
+<div style="max-width: 900px; margin: 40px auto; position: relative;">
+
+  <!-- Image -->
+  <img src="IMG-20250704-WA0001 (1).jpg" 
+       alt="Your Picture"
+       style="
+         width: 100%;
+         height: 450px;
+         object-fit: cover;
+         border-radius: 16px;
+         box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+       ">
+
+  <!-- Overlay (dark gradient for beauty) -->
+  <div style="
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  "></div>
+
+  <!-- Notification Box -->
+  <div style="
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      animation: fadeIn 1s ease;
+  ">
+
+    <!-- Logo -->
+    <div style="
+        width: 28px;
+        height: 28px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        margin-right: 10px;
+        font-size: 14px;
+    ">J</div>
+
+    <span style="font-size: 14px; color: #111827;">
+      🎉I congratulate you for the ability to learn here!
+    </span>
+
+  </div>
+
+</div>
+
+<!-- Animation -->
+<style>
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+    
+    
+   </div>    <!-- Description --><p style="color: #4b5563; font-size: 16px; margin: 30px auto; max-width: 600px;">  JafarLearn provides tailored educational tools and mentorship to boost your team’s knowledge. Whether you're training interns or senior staff, our platform helps you shape a smarter, more capable workforce.
+
+  </p>    <!-- Button -->    <a href="EngrJafar-Advice.html" style="display: inline-block; padding: 12px 24px; border: 2px solid #10b981; border-radius: 8px; color: #10b981; text-decoration: none; font-weight: bold; transition: all 0.3s ease;">  
+    Seek Engr Jafar Advice  
+  </a>  
+</section><br<br>  <!-- Footer Note -->  <div style="font-family: 'Segoe UI', sans-serif; background: hsla(210, 81%, 61%, 0.007); text-align: center; padding: 20px; font-size: 15px; color: hsla(226, 71%, 51%, 0.904);">  
+  <strong>Many curious minds</strong> are inspired by the guidance offered by <strong style="color:#0ea5e9;">JafarLearn</strong>.  
+</div><br>    <!-- JafarLearn Skills Section -->  <section class="jl-section">  <style>  
+.jl-section {  
+  font-family: 'Segoe UI', sans-serif;  
+}  
+  
+/* TOP */  
+.jl-top {  
+  text-align: center;  
+  padding: 60px 20px;  
+  background: #ffffff;  
+}  
+  
+.jl-top h1 {  
+  font-size: 28px;  
+  margin-bottom: 30px;  
+}  
+  
+/* LOGOS GRID */  
+.jl-logos {  
+  display: grid;  
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));  
+  gap: 20px;  
+  max-width: 700px;  
+  margin: auto;  
+}  
+  
+.jl-logos div {  
+  background: #f1f4f9;  
+  padding: 15px;  
+  border-radius: 10px;  
+  font-weight: bold;  
+  transition: 0.3s;  
+}  
+  
+.jl-logos div:hover {  
+  transform: translateY(-5px);  
+  background: #e3ecff;  
+}  
+  
+/* BOTTOM */  
+.jl-bottom {  
+  background: #eef2f7;  
+  padding: 60px 20px;  
+}  
+  
+.jl-bottom h2 {  
+  text-align: center;  
+  margin-bottom: 40px;  
+}  
+  
+/* FEATURES */  
+.jl-features {  
+  max-width: 650px;  
+  margin: auto;  
+}  
+  
+.jl-feature {  
+  display: flex;  
+  gap: 15px;  
+  margin-bottom: 25px;  
+  align-items: flex-start;  
+}  
+  
+.jl-feature span {  
+  font-size: 24px;  
+}  
+  
+.jl-feature h3 {  
+  margin: 0;  
+}  
+  
+.jl-feature p {  
+  margin: 5px 0 0;  
+  color: #555;  
+}  
+  
+/* BUTTON */  
+.jl-cta {  
+  text-align: center;  
+  margin-top: 40px;  
+}  
+  
+.jl-btn {  
+  display: inline-block;  
+  padding: 12px 28px;  
+  background: linear-gradient(45deg, #007bff, #00c6ff);  
+  color: white;  
+  text-decoration: none;  
+  border-radius: 8px;  
+  font-weight: bold;  
+  transition: 0.3s;  
+}  
+  
+.jl-btn:hover {  
+  transform: scale(1.05);  
+}  
+</style>    <div class="jl-top">  
+    <h1>Learn top tech skills with JafarLearn</h1>  <div class="jl-logos">  
+  <div>💻 Web Dev</div>  
+  <div>🎨 UI/UX</div>  
+  <div>📱 App Dev</div>  
+  <div>🗄️ MySQL</div>  
+  <div>⚙️ PHP</div>  
+  <div>🌐 HTML</div>  
+  <div>🎯 CSS</div>  
+  <div>📜 JavaScript</div>  
+  <div>🐍 Python</div>  
+  <div>⚛️ React</div>  
+</div>
+
+</div>    <div class="jl-bottom">  
+    <h2>Build your future with JafarLearn</h2>  <div class="jl-features">  
+
+  <div class="jl-feature">  
+    <span>🎯</span>  
+    <div>  
+      <h3>Practical Learning</h3>  
+      <p>Learn real-world coding skills step by step with simple explanations.</p>  
+    </div>  
+  </div>  
+
+  <div class="jl-feature">  
+    <span>🏆</span>  
+    <div>  
+      <h3>Certificates</h3>  
+      <p>Earn certificates to showcase your skills and boost opportunities.</p>  
+    </div>  
+  </div>  
+
+  <div class="jl-feature">  
+    <span>⭐</span>  
+    <div>  
+      <h3>Project-Based</h3>  
+      <p>Build real projects like websites and systems as you learn.</p>  
+    </div>  
+  </div>  
+
+  <div class="jl-feature">  
+    <span>🔥</span>  
+    <div>  
+      <h3>Beginner Friendly</h3>  
+      <p>No experience? No problem. Start from zero and grow fast.</p>  
+    </div>  
+  </div>  
+
+</div>
+
+<div class="jl-cta">  
+  <a href="Learn.html" class="jl-btn">Let's Go.. 🚀</a>  
+</div>
+
+</div>  
+  
+</section>    
+  
+  
+  
+  <!-- WHY CHOOSE JAFARLEARN -->
+<section style="padding: 60px 20px; background: cyan; font-family: 'Segoe UI', sans-serif; text-align: center;">
+  
+  <h2 style="font-size: 28px; margin-bottom: 10px; color: #1f2937;">
+    Why Choose JafarLearn?
+  </h2>
+  <p style="color: #6b7280; margin-bottom: 40px;">
+    Learn smarter, faster, and build real-world skills.
+  </p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: auto;">
+    
+    <div style="background:#f9fafb; padding: 25px; border-radius: 12px; transition: 0.3s;">
+      <div style="font-size: 30px;">🚀</div>
+      <h3>Fast Learning</h3>
+      <p style="color: #6b7280;">Learn skills quickly with simple and practical explanations.</p>
+    </div>
+
+    <div style="background: #f9fafb; padding: 25px; border-radius: 12px;">
+      <div style="font-size: 30px;">🎓</div>
+      <h3>Beginner Friendly</h3>
+      <p style="color: #6b7280;">Start from zero and grow step by step with ease.</p>
+    </div>
+
+    <div style="background: #f9fafb; padding: 25px; border-radius: 12px;">
+      <div style="font-size: 30px;">💼</div>
+      <h3>Job-Ready Skills</h3>
+      <p style="color: #6b7280;">Gain real-world experience with practical projects.</p>
+    </div>
+
+    <div style="background: #f9fafb; padding: 25px; border-radius: 12px;">
+      <div style="font-size: 30px;">📜</div>
+      <h3>Certificates</h3>
+      <p style="color: #6b7280;">Showcase your skills and boost your career.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- STATS SECTION -->
+<section style="background: ash; color: blue; padding: 50px 20px; text-align: center; font-family: 'Segoe UI', sans-serif;">
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; max-width: 900px; margin: auto;">
+    
+    <div>
+      <h2 style="font-size: 28px;">100K+</h2>
+      <p>Students</p>
+    </div>
+
+    <div>
+      <h2 style="font-size: 28px;">50+</h2>
+      <p>Courses</p>
+    </div>
+
+    <div>
+      <h2 style="font-size: 28px;">4.8⭐</h2>
+      <p>Ratings</p>
+    </div>
+
+    <div>
+      <h2 style="font-size: 28px;">100%</h2>
+      <p>Free Learning</p>
+    </div>
+
+  </div>
+</section>
+  
+ 
+  <div id="quizBox" style="
+  background: linear-gradient(135deg, #007BFF, #00C6FF);
+  color: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 18px;
+  max-width: 700px;
+  margin: 60px auto;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+  font-family: 'Segoe UI', sans-serif;
+">
+
+  <h2 id="welcomeText" style="font-size: 26px; margin-bottom: 10px;">
+    Test Your Knowledge 🧠
+  </h2>
+
+  <p id="quizText" style="line-height: 1.9; font-size: 16px; color: #eaf6ff;">
+    Challenge yourself with our interactive quiz designed to sharpen your skills and improve your understanding.
+  </p>
+
+  <!-- ✨ Encouragement Section -->
+  <div style="
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+  ">
+    🚀 <strong>Before you start:</strong><br><br>
+
+    Don’t worry about getting everything correct. This quiz is not just about scores — it is about learning, improving, and discovering how much you already know.<br><br>
+
+    Every expert was once a beginner. Every mistake you make here is a step closer to mastery. Take your time, think carefully, and enjoy the process.<br><br>
+
+    💡 Remember: Consistency beats perfection. The more you practice, the smarter you become.
+  </div>
+
+  <!-- Last Score -->
+  <div id="scoreBox" style="
+    margin-top: 20px;
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: bold;
+  "></div>
+
+  <!-- Button -->
+  <button id="quizBtn" onclick="goToInstructions()" style="
+    background: white;
+    color: #007BFF;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+    font-weight: bold;
+  ">
+    Start Quiz 🚀
+  </button>
+
+</div>
+
+<script>
+
+// Load animation
+window.onload = () => {
+  const box = document.getElementById("quizBox");
+  box.style.opacity = "1";
+  box.style.transform = "translateY(0)";
+};
+
+// Better welcome text
+document.getElementById("welcomeText").innerText =
+  "Welcome to Your Learning Challenge 🎯";
+
+// Show last score (if exists)
+const lastScore = localStorage.getItem("quizScore");
+
+if (lastScore) {
+  document.getElementById("scoreBox").innerHTML =
+    `📊 Your last performance: <span style="color:#fff200;">${lastScore}%</span> — You can do even better this time! 💪`;
+}
+
+// Button hover effect
+const btn = document.getElementById("quizBtn");
+
+btn.addEventListener("mouseover", () => {
+  btn.style.transform = "scale(1.08)";
+});
+
+btn.addEventListener("mouseout", () => {
+  btn.style.transform = "scale(1)";
+});
+
+// Redirect
+function goToInstructions() {
+  window.location.href = "instructions.html";
+}
+
+</script>
+  
+  
+  
+  
+  
+  
+  
+  <footer style="background: linear-gradient(135deg,#0f172a,#020617); color: white; padding: 50px 20px; font-family: 'Segoe UI', sans-serif;">
+
+  <!-- Top Section -->
+  <div style="max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 35px;">
+
+    <!-- Logo & About -->
+    <div>
+      <img src="logo.png" alt="JafarLearn Logo" style="width: 130px; margin-bottom: 10px;">
+      <h2 style="margin-bottom: 10px;">JafarLearn</h2>
+      <p style="font-size: 14px; color: #cbd5f5; line-height: 1.7;">
+        Empower yourself with digital skills. Learn programming, tech, and more with simple and practical courses designed for real growth.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3>Quick Links</h3>
+      <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2;">
+        <li><a href="#" style="color: #cbd5f5; text-decoration: none;">Home</a></li>
+        <li><a href="#" style="color: #cbd5f5; text-decoration: none;">Courses</a></li>
+        <li><a href="#" style="color: #cbd5f5; text-decoration: none;">About Us</a></li>
+        <li><a href="#" style="color: #cbd5f5; text-decoration: none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Categories -->
+    <div>
+      <h3>Top Categories</h3>
+      <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2;">
+        <li>💻 Web Development</li>
+        <li>📱 App Development</li>
+        <li>🎨 UI/UX Design</li>
+        <li>🗄️ Databases</li>
+        <li>⚙️ Backend Development</li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div>
+      <h3>Stay Updated</h3>
+      <p style="font-size: 14px; color: #cbd5f5;">
+        Enter your email to stay updated with new courses.
+      </p>
+
+      <input id="emailInput" type="email" placeholder="Enter your email"
+        style="width: 100%; padding: 10px; border-radius: 8px; border: none; margin-bottom: 10px; outline: none;">
+
+      <button onclick="subscribeUser()" 
+        style="width: 100%; padding: 10px; background: linear-gradient(135deg,#10b981,#059669); border: none; color: white; border-radius: 8px; cursor: pointer; transition: 0.3s;">
+        Send 🚀
+      </button>
+
+      <p id="msg" style="font-size: 13px; margin-top: 10px;"></p>
+    </div>
+
+  </div>
+
+  <!-- Social -->
+  <div style="text-align: center; margin-top: 40px;">
+    
+    <a href="https://wa.me/2349018029743" target="_blank" style="margin: 0 10px;">
+      <img src="https://img.icons8.com/color/48/whatsapp--v1.png" width="40" style="transition:0.3s;">
+    </a>
+
+    <a href="https://www.facebook.com/profile.php?id=61561311715558" target="_blank" style="margin: 0 10px;">
+      <img src="https://img.icons8.com/color/48/facebook-new.png" width="40" style="transition:0.3s;">
+    </a>
+
+    <a href="mailto:jafarabubakarkhs@gmail.com" style="margin: 0 10px;">
+      <img src="https://img.icons8.com/color/48/gmail--v1.png" width="40" style="transition:0.3s;">
+    </a>
+
+  </div>
+
+  <!-- Bottom -->
+  <div style="text-align: center; margin-top: 25px; font-size: 14px; border-top: 1px solid #1e293b; padding-top: 15px;">
+    <p>&copy; 2026 JafarLearn. All rights reserved.</p>
+    <p>EMPOWER YOURSELF 🚀 | Built with passion</p>
+  </div>
+
+</footer>
+
+<script>
+function subscribeUser() {
+  const email = document.getElementById("emailInput").value;
+  const msg = document.getElementById("msg");
+
+  if (email === "" || !email.includes("@")) {
+    msg.style.color = "red";
+    msg.innerText = "Please enter a valid email ❌";
+    return;
+  }
+
+  // Save locally (just for demo)
+  localStorage.setItem("subscriberEmail", email);
+
+  msg.style.color = "#10b981";
+  msg.innerText = "✅ Your email has been successfully sent to JafarLearn!";
+
+  document.getElementById("emailInput").value = "";
+}
+</script>
+
+<style>
+footer a img:hover {
+  transform: scale(1.2);
+}
+button:hover {
+  opacity: 0.9;
+}
+</style>
+  
+</body>
+</html>

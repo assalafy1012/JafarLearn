@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL for Beginners - JafarLearn</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f1f5f9;
+      padding: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #0f172a;
+    }
+    .video-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    iframe {
+      border: none;
+      border-radius: 10px;
+    }
+    .section {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .quiz input[type="radio"] {
+      margin-right: 10px;
+    }
+    .certificate {
+      display: none;
+      text-align: center;
+      border: 4px solid #2563eb;
+      padding: 30px;
+      background: #fff;
+      margin-top: 20px;
+    }
+  .certificate h2 {
+      margin-bottom: 5px;
+    }
+    .download-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .download-btn:hover {
+      background: #1e40af;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <h1>SQL for Beginners</h1>
+  <div class="video-container">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/7S_tz1z_5bA" allowfullscreen></iframe>
+  </div>
+
+  <div class="section">
+    <h2>Course Overview</h2>
+    <p>SQL (Structured Query Language) is used to manage data in relational databases. It allows you to insert, query, update, and delete data.</p>
+    <ul>
+      <li>Understanding databases & tables</li>
+      <li>Writing SELECT statements</li>
+      <li>Using WHERE, JOIN, and GROUP BY</li>
+      <li>Creating and modifying tables</li>
+    </ul>
+  </div>
+
+  <div class="section quiz">
+    <h2>Quick Quiz</h2>
+    <p><strong>Q1: What does SQL stand for?</strong></p>
+    <label><input type="radio" name="q1" value="a"/> Server Query Language</label><br/>
+    <label><input type="radio" name="q1" value="b"/> Structured Query Language</label><br/>
+    <label><input type="radio" name="q1" value="c"/> Standard Question Logic</label><br/>
+
+    <p><strong>Q2: Which SQL command is used to extract data from a database?</strong></p>
+    <label><input type="radio" name="q2" value="a"/> SELECT</label><br/>
+    <label><input type="radio" name="q2" value="b"/> GET</label><br/>
+    <label><input type="radio" name="q2" value="c"/> FETCH</label><br/>
+
+    <br/>
+    <input type="text" id="fullname" placeholder="Enter your full name" required/>
+    <br/><br/>
+    <button onclick="checkQuiz()">Enroll & Get Certificate</button>
+  </div>
+
+  <div id="cert" class="certificate">
+    <img src="logo.png" alt="Logo" style="width:100px;"><br/><br/>
+    <h2>Certificate of Completion</h2>
+    <p>This is to certify that</p>
+    <h2 id="certName"></h2>
+    <p>has successfully completed</p>
+    <h3>SQL for Beginners</h3>
+    <p>Date: <span id="certDate"></span></p>
+    <br/>
+    <img src="Sign.jpg" alt="Signature" style="width:150px;"><br/>
+    <p>Engr. Jafar Abubakar</p>
+    <button class="download-btn" onclick="downloadPDF()">Download Certificate</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <script>
+    function checkQuiz() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const name = document.getElementById("fullname").value;
+
+      if (!q1 || !q2 || name.trim() === "") {
+        alert("Please answer all questions and enter your full name.");
+        return;
+      }
+
+      if (q1.value === "b" && q2.value === "a") {
+        document.getElementById("certName").innerText = name;
+        document.getElementById("certDate").innerText = new Date().toLocaleDateString();
+        document.getElementById("cert").style.display = "block";
+      } else {
+        alert("You must pass the quiz to get your certificate.");
+      }
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById("cert");
+      html2pdf().from(element).save("SQL_Certificate.pdf");
+    }
+  </script><br><br>
+  
+  <a  class="btn" href="Certified.html">← Back to Certified</a> 
+  
+  
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>C++ Course - JafarLearn</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      background-color: #f2f2f2;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #1a237e;
+    }
+    video {
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+    .course-desc {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .input-group, .quiz, .certificate {
+      max-width: 500px;
+      margin: 20px auto;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    .certificate-box {
+      border: 5px solid #1a237e;
+      padding: 20px;
+      background: white;
+      display: none;
+    }
+    .cert-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a237e;
+    }
+    .signature {
+      width: 120px;
+      margin-top: 20px;
+    }
+    #downloadBtn {
+      background-color: #1a237e;
+      color: white;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>C++ Course</h1>
+
+  <video controls width="600">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
+
+  <div class="course-desc">
+    <p>C++ is a powerful general-purpose programming language used for system software, game development, real-time simulations, and more. This course gives a hands-on explanation of C++ basics and real-world applications.</p>
+  </div>
+
+  <div class="input-group">
+    <label for="fullname">Enter Full Name:</label>
+    <input type="text" id="fullname" placeholder="Your Full Name">
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Quiz</h2>
+    <p><strong>Q1:</strong> What is the extension for a C++ file?</p>
+    <select id="q1">
+      <option value="">Select</option>
+      <option value=".cpp">.cpp</option>
+      <option value=".py">.py</option>
+      <option value=".java">.java</option>
+      </select>
+    <button onclick="checkQuiz()">Submit Quiz</button>
+    <p id="quiz-msg" style="color: green;"></p>
+  </div>
+
+  <div class="certificate">
+    <div id="cert-box" class="certificate-box">
+      <div class="cert-title">CERTIFICATE OF COMPLETION</div>
+      <p>This is to certify that</p>
+      <h2 id="cert-name">[Name]</h2>
+      <p>has successfully completed the course</p>
+      <h3>C++ Programming</h3>
+      <p>on the <strong>JafarLearn</strong> Platform</p>
+      <p id="cert-date">Date: </p>
+      <img src="Sign.jpg" alt="Signature" class="signature"/>
+    </div>
+    <button id="downloadBtn" onclick="downloadCertificate()">Download PDF</button>
+  </div>
+
+  <script>
+    let quizPassed = false;
+
+    function checkQuiz() {
+      const ans1 = document.getElementById("q1").value;
+      const name = document.getElementById("fullname").value.trim();
+      if (ans1 === ".cpp") {
+        quizPassed = true;
+        document.getElementById("quiz-msg").textContent = "Quiz passed! Certificate ready.";
+        showCertificate(name);
+      } else {
+        quizPassed = false;
+        alert("Incorrect answer. Try again.");
+      }
+    }
+
+    function showCertificate(name) {
+      if (!name) {
+        alert("Please enter your full name.");
+        return;
+      }
+      const today = new Date().toLocaleDateString();
+      document.getElementById("cert-name").textContent = name;
+      document.getElementById("cert-date").textContent = "Date: " + today;
+      document.getElementById("cert-box").style.display = "block";
+    }
+
+    function downloadCertificate() {
+      if (!quizPassed) {
+        alert("You must pass the quiz first.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      const name = document.getElementById("fullname").value.trim();
+      const date = new Date().toLocaleDateString();
+
+      doc.setFont("Helvetica", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(26, 35, 126);
+      doc.text("CERTIFICATE OF COMPLETION", 60, 30);
+
+      doc.setFont("Helvetica", "normal");
+      doc.setFontSize(12);
+      doc.setTextColor(0, 0, 0);
+      doc.text("This is to certify that", 80, 40);
+      doc.setFontSize(14);
+      doc.setFont("Helvetica", "bold");
+      doc.text(name, 80, 50);
+      doc.setFontSize(12);
+      doc.setFont("Helvetica", "normal");
+      doc.text("has successfully completed the course", 60, 60);
+      doc.setFont("Helvetica", "bold");
+      doc.text("C++ Programming", 80, 70);
+      doc.setFont("Helvetica", "normal");
+      doc.text("on the JafarLearn Platform", 65, 80);
+      doc.text("Date: " + date, 20, 90);
+
+      doc.text("Authorized Signature", 140, 100);
+      doc.addImage("https://i.ibb.co/G2FJrLZ/signature.png", "PNG", 140, 105, 30, 15);
+
+      doc.save("C++_Certificate.pdf");
+    }
+  </script><br><br>
+  
+  <a  class="btn" href="Certified.html">← Back to Certified</a> 
+  
+  
+
+</body>
+</html>

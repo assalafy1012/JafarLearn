@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Structure in C - JafarLearn</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #1f2937;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 10px;
+    }
+    .quiz {
+      margin-top: 30px;
+    }
+    .certificate {
+      display: none;
+      border: 3px solid #2563eb;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: center;
+      background: #fff;
+      position: relative;
+    }
+    .certificate img.logo {
+      width: 80px;
+    }
+    .certificate img.signature {
+      width: 120px;
+      margin-top: 20px;
+    }
+    #downloadBtn {
+      margin-top: 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #downloadBtn:hover {
+      background: #1e40af;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 100%;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Data Structure in C</h1>
+    <p>Learn the fundamentals of Data Structures in C: Arrays, Linked Lists, Stacks, Queues, Trees, and Graphs.</p>
+
+    <h2>Intro Video</h2>
+    <iframe src="https://www.youtube.com/embed/zg8Y1oGhrkI" allowfullscreen></iframe>
+
+    <h2>Explanation</h2>
+    <p>Data structures are ways of organizing and storing data to perform operations efficiently. In C, we implement arrays, stacks, queues, linked lists, trees, and more to manage data. These are essential for algorithms and efficient memory usage.</p>
+
+    <h2>Quiz</h2>
+    <div class="quiz">
+      <p><strong>1.</strong> What data structure uses FIFO?</p>
+      <select id="q1">
+        <option value="">--Select--</option>
+        <option value="queue">Queue</option>
+        <option value="stack">Stack</option>
+        <option value="array">Array</option>
+      </select>
+
+      <p><strong>2.</strong> Which data structure uses LIFO?</p>
+      <select id="q2">
+        <option value="">--Select--</option>
+        <option value="queue">Queue</option>
+        <option value="stack">Stack</option>
+        <option value="tree">Tree</option>
+      </select>
+
+      <input type="text" id="fullName" placeholder="Enter your full name to continue..." />
+      <button onclick="validateQuiz()">Enroll and Get Certificate</button>
+    </div>
+
+    <div id="certificate" class="certificate">
+      <img src="logo.png" class="logo" alt="JafarLearn Logo" />
+      <h2>Certificate of Completion</h2>
+      <p>This certifies that</p>
+      <h2 id="certName"></h2>
+      <p>has successfully completed the course</p>
+      <h3>Data Structure in C</h3>
+      <p>Date: <span id="certDate"></span></p>
+      <img src="Sign.jpg" class="signature" alt="Signature" />
+      <br/>
+      <button id="downloadBtn" onclick="downloadPDF()">Download Certificate</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    function validateQuiz() {
+      const q1 = document.getElementById("q1").value;
+      const q2 = document.getElementById("q2").value;
+      const name = document.getElementById("fullName").value.trim();
+
+      if (!name) {
+        alert("Please enter your full name.");
+        return;
+      }
+
+      if (q1 === "queue" && q2 === "stack") {
+        document.getElementById("certName").innerText = name;
+        document.getElementById("certDate").innerText = new Date().toLocaleDateString();
+        document.getElementById("certificate").style.display = "block";
+      } else {
+        alert("You must answer all questions correctly to get the certificate.");
+      }
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById("certificate");
+      html2pdf().from(element).save("Data_Structure_Certificate.pdf");
+    }
+  </script><br><br>
+  
+  <a  class="btn" href="Certified.html">← Back to Certified</a> 
+  
+  
+  
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JafarLearn Quiz Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: white;
+  overflow: hidden;
+}
+
+/* smooth entry */
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.container {
+  width: 92%;
+  max-width: 750px;
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(30px);
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 15px 60px rgba(0,0,0,0.45);
+  text-align: center;
+  animation: popIn 0.6s ease;
+  position: relative;
+}
+
+/* glow effect */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -120px;
+  background: radial-gradient(circle, rgba(0,255,204,0.18), transparent 60%);
+  z-index: -1;
+}
+
+/* TOP BAR */
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+/* PROGRESS */
+.progress {
+  height: 8px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 20px;
+  margin: 15px 0 25px;
+  overflow: hidden;
+}
+
+.progress-inner {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#00ffcc,#00c6ff);
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+/* QUESTION */
+#question {
+  margin: 20px 0;
+  font-size: 22px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* OPTIONS WRAPPER (IMPORTANT FIX) */
+#options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* OPTIONS (CENTERED PROPERLY) */
+.option {
+  width: 95%;
+  max-width: 520px;
+  background: white;
+  color: black;
+  padding: 14px 16px;
+  margin: 10px auto;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 16px;
+  text-align: center;
+}
+
+.option:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* RESULTS COLORS */
+.correct { background:#28a745 !important; color:white; }
+.wrong { background:#dc3545 !important; color:white; }
+
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 14px;
+  border: none;
+  background: white;
+  color: #333;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.02);
+}
+
+/* instruction button */
+.bottom-btn {
+  background: linear-gradient(135deg,#00c6ff,#0072ff);
+  color: white;
+}
+
+/* selected */
+.selected {
+  outline: 2px solid #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top">
+  <span id="counter"></span>
+  <span id="timer">15s</span>
+</div>
+
+<div class="progress">
+  <div id="progress" class="progress-inner"></div>
+</div>
+
+<h3 id="question"></h3>
+<div id="options"></div>
+
+<button id="nextBtn" disabled>Next</button>
+
+<button class="bottom-btn" onclick="goToInstructions()">
+⬅️ Back to Instructions
+</button>
+
+</div>
+
+<script>
+
+let questions = [
+{q:"HTML stands for?", o:["Hyper Text Markup Language","Hot Mail","High Text","None"], a:"Hyper Text Markup Language"},
+{q:"CSS is used for?", o:["Styling","Database","Logic","Server"], a:"Styling"},
+{q:"JS is?", o:["Programming Language","Painting","Hardware","None"], a:"Programming Language"},
+{q:"Backend example?", o:["Node.js","HTML","CSS","Design"], a:"Node.js"},
+{q:"Database?", o:["MongoDB","Photoshop","Excel","Word"], a:"MongoDB"},
+{q:"Frontend library?", o:["React","Node","Mongo","SQL"], a:"React"},
+{q:"HTML is used for?", o:["Structure","Database","AI","None"], a:"Structure"},
+{q:"CSS means?", o:["Style","Code","System","Script"], a:"Style"},
+{q:"JS runs in?", o:["Browser","CPU","Printer","Monitor"], a:"Browser"},
+{q:"React is?", o:["Library","Database","OS","Game"], a:"Library"},
+{q:"Node.js runs on?", o:["Server","Phone","Game","UI"], a:"Server"},
+{q:"MongoDB is?", o:["NoSQL","SQL","CSS","HTML"], a:"NoSQL"},
+{q:"API means?", o:["Interface","App","Image","None"], a:"Interface"},
+{q:"Backend handles?", o:["Logic","UI","Design","Color"], a:"Logic"},
+{q:"Frontend handles?", o:["UI","Database","Server","Logic"], a:"UI"},
+{q:"JS framework?", o:["React","Laravel","Django","CSS"], a:"React"},
+{q:"SQL used for?", o:["Database","Design","Music","Video"], a:"Database"},
+{q:"Browser language?", o:["HTML","C++","Java","Python"], a:"HTML"},
+{q:"Web server?", o:["Node.js","CSS","HTML","UI"], a:"Node.js"},
+{q:"Programming?", o:["JS","Paint","Word","Excel"], a:"JS"}
+];
+
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+questions = shuffle(questions);
+
+let index=0, score=0, time=15, timer, selected=null;
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion(){
+  clearInterval(timer);
+  time=15;
+  selected=null;
+  nextBtn.disabled=true;
+
+  let q = questions[index];
+
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("counter").innerText = `${index+1}/20`;
+
+  let opts = shuffle([...q.o]);
+
+  let html="";
+  opts.forEach(opt=>{
+    html+=`<div class="option" onclick="selectOption(this,'${opt}')">${opt}</div>`;
+  });
+
+  document.getElementById("options").innerHTML = html;
+
+  updateProgress();
+  startTimer();
+}
+
+function selectOption(el,value){
+  let options = document.querySelectorAll(".option");
+  options.forEach(o=>o.classList.remove("selected"));
+  el.classList.add("selected");
+
+  selected=value;
+  nextBtn.disabled=false;
+
+  setTimeout(()=>{
+    options.forEach(o=>{
+      if(o.innerText===questions[index].a) o.classList.add("correct");
+      if(o.innerText===value && value!==questions[index].a) o.classList.add("wrong");
+    });
+  },200);
+}
+
+nextBtn.onclick = () => {
+  if(selected===questions[index].a) score++;
+  index++;
+
+  if(index<20){
+    loadQuestion();
+  } else {
+    showResult();
+  }
+};
+
+function updateProgress(){
+  document.getElementById("progress").style.width =
+    (index/20)*100+"%";
+}
+
+function startTimer(){
+  timer=setInterval(()=>{
+    time--;
+    document.getElementById("timer").innerText=time+"s";
+
+    if(time<=0){
+      index++;
+      if(index<20){
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+  },1000);
+}
+
+function showResult(){
+  clearInterval(timer);
+
+  let percent = Math.round((score/20)*100);
+  let passed = score >= 16;
+
+  document.querySelector(".container").innerHTML = `
+    <h2>${passed ? "🎉 Congratulations! You Passed" : "❌ You Failed"}</h2>
+
+    <div style="font-size:52px; margin:18px 0; color:${passed ? "#28a745" : "#dc3545"}">
+      ${percent}%
+    </div>
+
+    <p>You answered <b>${score}/20</b> correctly</p>
+
+    <p>${passed 
+      ? "Excellent performance 🚀"
+      : "You need at least 16/20 to pass 💪"}
+    </p>
+
+    <button onclick="location.reload()">🔁 Try Again</button>
+  `;
+}
+
+function goToInstructions(){
+  window.location.href = "instructions.html";
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Instructions</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Card */
+.box {
+    background: #ffffff;
+    padding: 35px;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #0f172a;
+    font-size: 26px;
+}
+
+.subtext {
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+/* List */
+ul {
+    margin: 20px 0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+li {
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #1e293b;
+}
+
+/* Highlight box */
+.note {
+    background: #e0f2fe;
+    border-left: 5px solid #0284c7;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #4facfe, #007bff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Back link */
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: bold;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>🧠 Quiz Instructions</h2>
+    <p class="subtext">Please read carefully before starting your quiz</p>
+
+    <ul>
+        <li>⏱️ Each question has <strong>15 seconds</strong> time limit.</li>
+        <li>⚡ Timer starts immediately after each question appears.</li>
+        <li>❌ You cannot go back to previous questions once answered.</li>
+        <li>🎯 Only one answer is allowed per question.</li>
+        <li>🚫 Each question allows only one attempt.</li>
+        <li>📊 Final score will be displayed at the end of the quiz.</li>
+        <li>💾 Your result may be saved automatically for progress tracking.</li>
+    </ul>
+
+    <div class="note">
+        🎨 <strong>Important Answer Feedback System:</strong><br><br>
+
+        • If you choose the <strong>correct answer</strong> → it will turn <span style="color:green; font-weight:bold;">GREEN</span> immediately.<br><br>
+
+        • If you choose the <strong>wrong answer</strong> → it will turn <span style="color:red; font-weight:bold;">RED</span> and the correct answer will be shown in <span style="color:green; font-weight:bold;">GREEN</span>.<br><br>
+
+        This helps you learn from your mistakes instantly and improve faster.
+    </div>
+
+    <div class="note">
+        💡 <strong>Pro Tip:</strong> Don’t rush. You have 15 seconds per question — use your time wisely. Think before you click. Accuracy is more important than speed.
+    </div>
+
+    <button onclick="startQuiz()">Start Quiz 🚀</button>
+
+    <a class="back" href="JafarLearN.html">← Back to JafarLearn</a>
+
+</div>
+
+<script>
+function startQuiz() {
+    window.location.href = "quiz.html";
+}
+</script>
+
+</body>
+</html>

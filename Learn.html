@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JafarLearn Courses</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #eef2f7, #f8fbff);
+  color: #333;
+}
+
+/* HEADER */
+header {
+  background: #0d6efd;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* GRID */
+.container {
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.icon {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+/* DETAILS */
+.details {
+  margin: 20px;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  display: none;
+  line-height: 1.7;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.details h2 {
+  margin-bottom: 10px;
+}
+
+.details .emoji {
+  font-size: 60px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0d6efd;
+  color: white;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🚀 JafarLearn Courses</header>
+
+<div class="container">
+
+<div class="card" onclick="show('web')">
+  <div class="icon">💻</div>
+  <h2>Web Development</h2>
+</div>
+
+<div class="card" onclick="show('ui')">
+  <div class="icon">🎨</div>
+  <h2>UI/UX Design</h2>
+</div>
+
+<div class="card" onclick="show('app')">
+  <div class="icon">📱</div>
+  <h2>App Development</h2>
+</div>
+
+<div class="card" onclick="show('mysql')">
+  <div class="icon">🗄️</div>
+  <h2>MySQL</h2>
+</div>
+
+<div class="card" onclick="show('php')">
+  <div class="icon">⚙️</div>
+  <h2>PHP</h2>
+</div>
+
+<div class="card" onclick="show('html')">
+  <div class="icon">🌐</div>
+  <h2>HTML</h2>
+</div>
+
+<div class="card" onclick="show('css')">
+  <div class="icon">🎯</div>
+  <h2>CSS</h2>
+</div>
+
+<div class="card" onclick="show('js')">
+  <div class="icon">📜</div>
+  <h2>JavaScript</h2>
+</div>
+
+</div>
+
+<div id="details" class="details"></div>
+
+<footer>© 2026 JafarLearn 🚀</footer>
+
+<script>
+function show(course) {
+  const d = document.getElementById("details");
+
+  const data = {
+
+web: `
+<div class="emoji">💻🌍</div>
+<h2>Web Development</h2>
+<p>
+Web Development is the process of building websites and web applications that run on the internet. In this course, you will learn how the internet works, how websites are structured, and how to create both simple and advanced web systems.
+<br><br>
+You will start with the basics like HTML for structure, CSS for design, and JavaScript for interactivity. Then, you will move into backend development where you will learn how to connect your website to databases and handle real user data.
+<br><br>
+By the end of this course, you will be able to build full websites such as blogs, school portals, business websites, and even complete learning platforms like JafarLearn itself.
+<br><br>
+Skills you gain:
+✔ Frontend & Backend development  
+✔ Website deployment  
+✔ Real-world project building  
+</p>
+`,
+
+ui: `
+<div class="emoji">🎨✨</div>
+<h2>UI/UX Design</h2>
+<p>
+UI/UX Design focuses on how a website or application looks and how users interact with it. UI (User Interface) is about the visual design, while UX (User Experience) is about how easy and enjoyable the system is to use.
+<br><br>
+In this course, you will learn how to design modern, attractive, and user-friendly interfaces. You will understand color theory, typography, layout structure, and user behavior.
+<br><br>
+You will also learn how to create wireframes and prototypes before building real applications, making you think like a professional designer.
+<br><br>
+Skills you gain:
+✔ Designing beautiful interfaces  
+✔ Improving user experience  
+✔ Using design tools like Figma  
+</p>
+`,
+
+app: `
+<div class="emoji">📱🚀</div>
+<h2>App Development</h2>
+<p>
+App Development teaches you how to build mobile applications for smartphones such as Android and iOS devices.
+<br><br>
+You will learn how apps are structured, how to design their interfaces, and how to connect them to servers and databases.
+<br><br>
+This course covers both basic and advanced concepts, helping you create apps like chat apps, business apps, and educational platforms.
+<br><br>
+Skills you gain:
+✔ Mobile app creation  
+✔ API integration  
+✔ Publishing apps  
+</p>
+`,
+
+mysql: `
+<div class="emoji">🗄️📊</div>
+<h2>MySQL</h2>
+<p>
+MySQL is a database system used to store, manage, and retrieve data efficiently. Every modern application depends on databases to function.
+<br><br>
+In this course, you will learn how to create databases, tables, and how to insert, update, and delete data.
+<br><br>
+You will also learn how to connect MySQL with programming languages like PHP to build powerful systems.
+<br><br>
+Skills you gain:
+✔ Data management  
+✔ Writing SQL queries  
+✔ Database design  
+</p>
+`,
+
+php: `
+<div class="emoji">⚙️🔥</div>
+<h2>PHP</h2>
+<p>
+PHP is a server-side programming language used to create dynamic websites. It allows your website to interact with databases and perform complex operations.
+<br><br>
+In this course, you will learn how to process forms, manage user authentication, and build real systems like login pages and dashboards.
+<br><br>
+You will also integrate PHP with MySQL to create full backend systems.
+<br><br>
+Skills you gain:
+✔ Backend development  
+✔ User authentication systems  
+✔ Database integration  
+</p>
+`,
+
+html: `
+<div class="emoji">🌐📄</div>
+<h2>HTML</h2>
+<p>
+HTML is the foundation of every website. It is used to structure content such as text, images, links, and videos.
+<br><br>
+In this course, you will learn how to build the skeleton of a website using tags and elements.
+<br><br>
+Although simple, HTML is the most important step in becoming a web developer.
+<br><br>
+Skills you gain:
+✔ Website structure  
+✔ Content organization  
+✔ Basic web creation  
+</p>
+`,
+
+css: `
+<div class="emoji">🎯🎨</div>
+<h2>CSS</h2>
+<p>
+CSS is used to style and design websites. It controls colors, layouts, spacing, and responsiveness.
+<br><br>
+In this course, you will learn how to make websites look modern and attractive.
+<br><br>
+You will also learn responsive design, ensuring your website works on mobile, tablet, and desktop devices.
+<br><br>
+Skills you gain:
+✔ Beautiful designs  
+✔ Responsive layouts  
+✔ Animations  
+</p>
+`,
+
+js: `
+<div class="emoji">📜⚡</div>
+<h2>JavaScript</h2>
+<p>
+JavaScript is the brain of a website. It makes websites interactive and dynamic.
+<br><br>
+In this course, you will learn how to create features like buttons, sliders, forms validation, and real-time updates.
+<br><br>
+You will also learn advanced concepts that allow you to build powerful applications.
+<br><br>
+Skills you gain:
+✔ Interactive websites  
+✔ Dynamic content  
+✔ Advanced web logic  
+</p>
+`
+
+  };
+
+  d.innerHTML = data[course];
+  d.style.display = "block";
+
+  window.scrollTo({
+    top: d.offsetTop,
+    behavior: "smooth"
+  });
+}
+</script><br>
+  
+   
+  <a  class="btn" href="JafarLearN.html">← Back to JafarLearn</a>
+
+
+</body>
+</html>

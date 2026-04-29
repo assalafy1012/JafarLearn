@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML & CSS Programming - JafarLearn</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0 20px;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    h1 {
+      margin: 0;
+    }
+    .video-section, .content-section, .quiz-section, .certificate-section {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    iframe {
+      width: 100%;
+      height: 450px;
+      border-radius: 10px;
+    }
+    .content-section p, .content-section ul {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+    .quiz-section h2 {
+      margin-top: 0;
+    }
+  .quiz-section form {
+      display: flex;
+      flex-direction: column;
+    }
+    .quiz-section label {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .quiz-section input[type="radio"] {
+      margin-right: 8px;
+    }
+    .quiz-section input[type="text"] {
+      margin-top: 15px;
+      padding: 8px;
+      font-size: 1em;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1.1em;
+      margin-top: 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #1e40af;
+    }
+    .certificate-section {
+      text-align: center;
+    }
+    #certificate {
+      margin-top: 20px;
+      border: 6px solid #2563eb;
+      border-radius: 20px;
+      padding: 30px;
+      width: 700px;
+      max-width: 90vw;
+      background: linear-gradient(135deg, #dbe7ff, #ffffff);
+      color: #0f172a;
+      font-family: 'Georgia', serif;
+      display: none;
+    }
+    #certificate h2 {
+      margin-top: 0;
+      font-size: 2.5em;
+      font-weight: 700;
+    }
+    #certificate p {
+      font-size: 1.1em;
+      margin: 15px 0;
+    }
+    #certificate .name {
+      font-size: 2em;
+      font-weight: 700;
+      margin: 10px 0;
+      color: #2563eb;
+    }
+    #certificate .date {
+      font-size: 1.1em;
+      margin-top: 20px;
+      font-style: italic;
+    }
+    #certificate .signature {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #certificate .signature img {
+      height: 70px;
+    }
+    #certificate .signature .sig-text {
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1em;
+      color: #2563eb;
+    }
+    #certificate .logo {
+      max-height: 80px;
+      margin-bottom: 20px;
+    }
+    .error {
+      color: red;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HTML & CSS Programming</h1>
+  <p>Learn the building blocks of the web with JafarLearn</p>
+</header>
+
+<section class="video-section">
+  <h2>Introduction Video</h2>
+  <iframe src="https://www.youtube.com/embed/UB1O30fR-EE" title="HTML & CSS Tutorial" allowfullscreen></iframe>
+</section>
+
+<section class="content-section">
+  <h2>Course Overview</h2>
+  <p>
+    This course covers the fundamentals of HTML and CSS, the backbone of web development.
+    You will learn how to create structured web pages using HTML and style them beautifully with CSS.
+  </p>
+  <ul>
+    <li>Understanding HTML elements and tags</li>
+    <li>Creating layouts with CSS</li>
+    <li>Responsive design basics</li>
+    <li>Working with fonts, colors, and images</li>
+  </ul>
+</section>
+
+<section class="quiz-section">
+  <h2>Quick Quiz</h2>
+  <form id="quizForm">
+    <label>1. What does HTML stand for?
+      <br />
+      <input type="radio" name="q1" value="a" /> Hyper Text Markup Language<br />
+      <input type="radio" name="q1" value="b" /> Hyperlinks and Text Markup Language<br />
+      <input type="radio" name="q1" value="c" /> Home Tool Markup Language<br />
+    </label>
+    <label>2. Which property is used to change the background color in CSS?
+      <br />
+      <input type="radio" name="q2" value="a" /> bgcolor<br />
+      <input type="radio" name="q2" value="b" /> color<br />
+      <input type="radio" name="q2" value="c" /> background-color<br />
+    </label>
+    <label>3. What does CSS stand for?
+      <br />
+      <input type="radio" name="q3" value="a" /> Creative Style Sheets<br />
+      <input type="radio" name="q3" value="b" /> Cascading Style Sheets<br />
+      <input type="radio" name="q3" value="c" /> Computer Style Sheets<br />
+      </label>
+    <input type="text" id="fullname" placeholder="Enter your full name" required />
+    <button type="button" onclick="submitQuiz()">Enroll and Get Certificate</button>
+    <p id="quizError" class="error" style="display:none;"></p>
+  </form>
+</section>
+
+<section class="certificate-section">
+  <div id="certificate">
+    <img src="logo.png" alt="JafarLearn Logo" class="logo" />
+    <h2>Certificate of Completion</h2>
+    <p>This is to certify that</p>
+    <p class="name" id="certName"></p>
+    <p>has successfully completed the <strong>HTML & CSS Programming</strong> course at JafarLearn.</p>
+    <p class="date" id="certDate"></p>
+    <div class="signature">
+      <div>
+        <img src="Sign.jpg" alt="Signature" />
+        <p class="sig-text">Engr Jafar Abubakar</p>
+      </div>
+      <div>
+        <p>Course Instructor</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function submitQuiz() {
+    const fullname = document.getElementById('fullname').value.trim();
+    const quizError = document.getElementById('quizError');
+    quizError.style.display = 'none';
+
+    // Correct answers
+    const answers = { q1: 'a', q2: 'c', q3: 'b' };
+    
+    // Get selected answers
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const q3 = document.querySelector('input[name="q3"]:checked');
+
+    if (!fullname) {
+      quizError.textContent = 'Please enter your full name.';
+      quizError.style.display = 'block';
+      return;
+    }
+
+    if (!q1 || !q2 || !q3) {
+      quizError.textContent = 'Please answer all quiz questions.';
+      quizError.style.display = 'block';
+      return;
+    }
+
+    if (q1.value !== answers.q1 || q2.value !== answers.q2 || q3.value !== answers.q3) {
+      quizError.textContent = 'Some answers are incorrect. Please try again.';
+      quizError.style.display = 'block';
+      return;
+    }
+
+    // Show certificate
+    showCertificate(fullname);
+  }
+
+  function showCertificate(name) {
+    const cert = document.getElementById('certificate');
+    const certName = document.getElementById('certName');
+    const certDate = document.getElementById('certDate');
+
+    certName.textContent = name;
+
+    // Today's date formatted
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    certDate.textContent = 'Date: ' + today.toLocaleDateString(undefined, options);
+
+    cert.style.display = 'block';
+    window.scrollTo(0, cert.offsetTop);
+  }
+</script><br><br>
+  
+  <a  class="btn" href="Certified.html">← Back to Certified</a> 
+  
+  
+
+</body>
+</html>
